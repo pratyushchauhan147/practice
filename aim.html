@@ -1,0 +1,104 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+    }
+    .screen {
+        width: 100vw;
+        height: 100vh;
+        background: black;
+        position: relative;
+        cursor: crosshair;
+    }
+    .timer {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        color: white;
+        font-size: 24px;
+        z-index: 1000;
+    }
+    .score {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        color: white;
+        font-size: 24px;
+        z-index: 1000;
+    }
+    .target {
+        width: 50px;
+        height: 50px;
+        background: red;
+        border-radius: 50%;
+        position: absolute;
+        transform: translate(-50%, -50%);
+    }
+    .start-btn {
+    
+        
+        padding: 10px 20px;
+        font-size: 18px;
+        cursor: pointer;
+        z-index: 1000;
+        
+    }
+    .gameover {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 36px;
+        z-index: 1000;
+    }
+    .initial {
+        position: absolute;
+       
+        top: 20%;
+        left: 50%;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(-50%);
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 24px;
+        z-index: 1000;
+        text-align: center;
+    }
+    #dec-sec {
+        color: red;
+        cursor: pointer;
+    }
+    #inc-sec {
+        color: green;
+        cursor: pointer;
+    }
+</style>
+<body>
+    <h1 class="timer">00:00</h1>
+    <h1 class="score">000</h1>
+    <div  class="screen ">
+        <div hidden style="left: 50%; top: 50%;" class="target"></div>
+        <div hidden style="left: 20%; top: 50%;" class="target"></div>
+
+    </div>
+    <div class="initial">
+        <h2>initial Time</h2>
+        <h1><span id="dec-sec">-</span> <span id="initial-time">00</span> <span id="inc-sec">+</span>  </h1>
+        <button class="start-btn">Start</button>
+    </div>
+    
+    <h1 hidden class="gameover">Your Score :</h1>
+
+
+    <script src="aim.js"></script>
+</body>
+</html>

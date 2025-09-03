@@ -1,0 +1,76 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        margin: 0;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       cursor:crosshair;
+        color: white;
+    }
+    h1{
+        text-align: center;
+    }
+    .flex{
+        display: flex;
+        justify-content: space-around;
+        flex-direction: column;
+        align-items: center;
+        height: 100vh;
+        font-size: 40px;
+      
+        letter-spacing: 10px;
+    }
+    #cat{
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    
+    }
+    #counter{
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        translate: -50%;
+        font-size: 40px;
+        z-index: 1000;
+    }
+    #timer{
+        position: fixed;
+        top: 80px;
+        left: 90%;
+        translate: -50%;
+        font-size: 20px;
+        z-index: 1000;
+    }
+    #avgs{
+        position: fixed;
+        top: 120px;
+        left: 90%;
+        translate: -50%;
+        font-size: 20px;
+        z-index: 1000;
+    }
+</style>
+<body>
+    <h1  id="counter">Try Catching it</h1>
+    <h1  id="timer">Time</h1>
+    <h1  id="avgs">Avg Score: </h1>
+   
+    <div class="flex">
+        <h1 class="title">Catch The Cat if U think <br> Aditi is just a Good Buddy</h1>
+       <audio id="audio" src="oiu.mp3" loop></audio>
+        <img id="cat" src="https://raw.githubusercontent.com/orlyjamie/spinningcat/refs/heads/main/cat.gif" alt="">
+    </div>
+    
+    
+    <script src="dancecat.js"></script>
+</body>
+</html>
