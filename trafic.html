@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Player Game</title>
+    <style>
+        /* Basic styles for the game area */
+        body {
+            background-color: #1a1a1a;
+            color: #fafafa;
+            font-family: sans-serif;
+            display: grid;
+            place-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Prevents scrollbars if players go to the edge */
+        }
+
+        /* The main container for our game */
+        #game-board {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            background-color: #333;
+            border: 2px solid #555;
+        }
+
+        /* Shared styles for both players */
+        .player {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+        }
+
+        /* Specific styles for each player */
+        #player1 {
+            background-color: #4a90e2; /* Blue */
+            /* Initial position is set by JavaScript */
+        }
+
+        #player2 {
+            background-color: #e2504a; /* Red */
+            /* Initial position is set by JavaScript */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-board">
+        <div id="player1" class="player"></div>
+        <div id="player2" class="player"></div>
+    </div>
+
+    <script>
+        // --- GAME SETUP ---
+        const gameBoard = document.getElementById('game-board');
+        const p1Element = document.getElementById('player1');
+        const p2Element = document.getElementById('player2');
+
+        // Player state objects store all data about our players
+        const player1 = {
+            x: 100,
+            y: 280,
+            speed: 250 // pixels per second
+        };
+
+        const player2 = {
+            x: 660,
+            y: 280,
+            speed: 250 // pixels per second
+        };
+        
+        // --- INPUT HANDLING ---
+        // This object will store the state of currently pressed keys
+        const keysPressed = {};
+
+        window.addEventListener('keydown', (event) => {
+            // Record that a key is being held down
+            keysPressed[event.key.toLowerCase()] = true;
+        });
+
+        window.addEventListener('keyup', (event) => {
+            // When a key is released, remove it from the object
+            delete keysPressed[event.key.toLowerCase()];
+        });
+
+        // --- GAME LOGIC ---
+        function update(deltaTime) {
+            // Player 1 Movement (WASD)
+            if (keysPressed['w']) {
+                player1.y -= player1.speed * deltaTime;
+            }
+            if (keysPressed['s']) {
+                player1.y += player1.speed * deltaTime;
+            }
+            if (keysPressed['a']) {
+                player1.x -= player1.speed * deltaTime;
+            }
+            if (keysPressed['d']) {
+                player1.x += player1.speed * deltaTime;
+            }
+
+            // Player 2 Movement (Arrow Keys)
+            if (keysPressed['arrowup']) {
+                player2.y -= player2.speed * deltaTime;
+            }
+            if (keysPressed['arrowdown']) {
+                player2.y += player2.speed * deltaTime;
+            }
+            if (keysPressed['arrowleft']) {
+                player2.x -= player2.speed * deltaTime;
+            }
+            if (keysPressed['arrowright']) {
+                player2.x += player2.speed * deltaTime;
+            }
+
+            // Boundary checks to keep players inside the game board
+            confineToBoard(player1);
+            confineToBoard(player2);
+        }
+
+        function confineToBoard(player) {
+            const playerWidth = 40;
+            const playerHeight = 40;
+
+            if (player.x < 0) player.x = 0;
+            if (player.y < 0) player.y = 0;
+            if (player.x > gameBoard.clientWidth - playerWidth) {
+                player.x = gameBoard.clientWidth - playerWidth;
+            }
+            if (player.y > gameBoard.clientHeight - playerHeight) {
+                player.y = gameBoard.clientHeight - playerHeight;
+            }
+        }
+
+        // --- RENDERING ---
+        function draw() {
+            // Update the CSS position of the player elements based on their state
+            p1Element.style.left = player1.x + 'px';
+            p1Element.style.top = player1.y + 'px';
+
+            p2Element.style.left = player2.x + 'px';
+            p2Element.style.top = player2.y + 'px';
+        }
+
+        // --- GAME LOOP ---
+        let lastTime = 0;
+        function gameLoop(currentTime) {
+            // If it's the first frame, set lastTime to currentTime
+            if (lastTime === 0) {
+                lastTime = currentTime;
+            }
+
+            // Calculate delta time: the time elapsed since the last frame in seconds
+            const deltaTime = (currentTime - lastTime) / 1000;
+
+            // Update game state
+            update(deltaTime);
+            
+            // Render the new state
+            draw();
+
+            // Store the current time for the next frame's calculation
+            lastTime = currentTime;
+            
+            // Request the browser to run this function again before the next repaint
+            window.requestAnimationFrame(gameLoop);
+        }
+
+        // --- START THE GAME ---
+        // This single call kicks off the entire game loop
+        window.requestAnimationFrame(gameLoop);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Refactored Tron Game</title>
+    <style>
+        body {
+            background-color: #111;
+            display: grid;
+            place-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: monospace;
+            color: white;
+        }
+        .gamezone {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            background-color: #000;
+            border: 2px solid #33f;
+        }
+        .player {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+        }
+        #player1 { background-color: #0cf; box-shadow: 0 0 10px #0cf; }
+        #player2 { background-color: #f60; box-shadow: 0 0 10px #f60; }
+        
+        /* Player Trails */
+        .trail {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+        }
+        .trail-p1 { background-color: #0cf; opacity: 0.5; }
+        .trail-p2 { background-color: #f60; opacity: 0.5; }
+
+        #game-over {
+            display: none; /* Hidden by default */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            font-size: 2em;
+            text-shadow: 0 0 15px red;
+        }
+    </style>
+</head>
+<body>
+    <div class="gamezone">
+        <div id="player1" class="player"></div>
+        <div id="player2" class="player"></div>
+        <div id="game-over">
+            <h2>GAME OVER</h2>
+            <p id="winner-text"></p>
+        </div>
+    </div>
+    <script src="move.js"></script>
+
+</body>
+</html>
