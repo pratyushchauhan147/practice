@@ -1,0 +1,72 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders:opsz,wght@10..72,100..900&family=Georama:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Oxygen:wght@300;400;700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+    .poppins-thin {
+  font-family: "Poppins", sans-serif;
+  font-weight: 160;
+  font-style: normal;
+}
+    body{
+         background: #1d1d1d;
+         color: #494949;
+         display: flex;
+            justify-content: center;
+            align-items: center;
+    }
+   
+    h1{
+        font-size: 250px;
+        text-transform: capitalize;
+    }
+    .small{
+        font-family: "Poppins", sans-serif;
+        position: fixed;
+        font-size: 20px;
+        text-transform: capitalize;
+
+    }
+    #jj{
+        position: fixed;
+        width: 100%;
+        color: aliceblue;
+        z-index: -1;
+    }
+</style>
+<body>
+    <div id="jj">
+
+    </div>
+    <h1 class="poppins-thin" id="text">H</h1>
+
+
+    <script>
+
+        const text = document.querySelector("#text");
+        const jj = document.querySelector("#jj");
+
+        window.addEventListener("keydown", (e)=>{
+            if(e.key === " " || e.key == "enter" ){
+            let y = Math.floor(Math.random() * (window.innerWidth ));
+            let x = Math.floor(Math.random() * (window.innerHeight));
+            let sm = document.createElement("h1");
+            sm.innerText = text.innerText
+            sm.classList.add("small")
+            sm.style.top=x;
+            sm.style.left=y;
+            jj.appendChild(sm)
+            text.innerText = e.key;
+                return;
+            }
+            else{
+                text.innerText = text.innerText + e.key
+            }
+        })
+
+    </script>
+</body>
+</html>
